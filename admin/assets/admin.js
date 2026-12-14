@@ -20,23 +20,58 @@
 			$resetBtn.prop('disabled', !!busy);
 		}
 
+		// Save message card: title, optional second line, close button and time bar. Errors stay until closed.
+		function toastCard( el, prefix, message, type, asHtml ) {
+			if ( ! el ) { return; }
+			clearTimeout( el.toastCardTimer );
+			var state = 'saving' === type ? 'info' : ( 'error' === type || 'reset' === type ? type : 'success' );
+			var base  = prefix + '-toast';
+			el.textContent = '';
+			el.className   = base;
+			if ( ! message ) { return; }
+
+			var add = function ( parent, tag, name, text ) {
+				var node = document.createElement( tag );
+				node.className = base + '-' + name;
+				if ( text ) { node[ asHtml ? 'innerHTML' : 'textContent' ] = text; }
+				parent.appendChild( node );
+				return node;
+			};
+			var title = String( message );
+			var note  = '';
+			var two   = title.match( /^([^<]+?[.!?])\s+([^<]+)$/ );
+			if ( two ) {
+				title = two[ 1 ].replace( /\.$/, '' );
+				note  = two[ 2 ];
+			}
+
+			add( el, 'span', 'icon' ).setAttribute( 'aria-hidden', 'true' );
+			var body = add( el, 'span', 'body' );
+			add( body, 'span', 'title', title );
+			if ( note ) { add( body, 'span', 'note', note ); }
+
+			var hide = function () {
+				clearTimeout( el.toastCardTimer );
+				el.classList.remove( base + '-show' );
+			};
+			if ( 'info' !== state ) {
+				var close = add( el, 'button', 'close' );
+				close.type = 'button';
+				close.setAttribute( 'aria-label', el.getAttribute( 'data-close' ) || 'Close' );
+				close.addEventListener( 'click', hide );
+			}
+			if ( 'success' === state || 'reset' === state ) {
+				add( el, 'span', 'bar' );
+				el.toastCardTimer = setTimeout( hide, 3000 );
+			}
+
+			el.className = base + ' ' + base + '-' + state;
+			void el.offsetHeight;
+			el.classList.add( base + '-show' );
+		}
+
 		function showToast(message, type) {
-			if (!$toast.length) {
-				return;
-			}
-			clearTimeout(toastTimer);
-			$toast
-				.removeClass('sg-error sg-success sg-saving sg-reset sg-toast-show')
-				.addClass(type ? ('sg-' + type) : '')
-				.text(message || '');
-			if (message) {
-				$toast.addClass('sg-toast-show');
-			}
-			if (type && type !== 'saving') {
-				toastTimer = setTimeout(function () {
-					$toast.text('').removeClass('sg-error sg-success sg-saving sg-reset sg-toast-show');
-				}, 3000);
-			}
+			toastCard( $toast[ 0 ], 'sg', message, type, false );
 		}
 
 		function hideToast() {
@@ -152,7 +187,7 @@
 					if (res.data && res.data.settings) {
 						applySettingsToForm(res.data.settings);
 					}
-					showToast(switchuserAdmin.i18n.saved || 'Settings saved!', 'success');
+					showToast(switchuserAdmin.i18n.saved || 'Settings saved. Your changes are live.', 'success');
 				} else {
 					showToast(switchuserAdmin.i18n.saveError || 'Could not save. Please try again.', 'error');
 				}
@@ -175,7 +210,7 @@
 			}).done(function (res) {
 				if (res && res.success && res.data && res.data.settings) {
 					applySettingsToForm(res.data.settings);
-					showToast(switchuserAdmin.i18n.resetDone || 'Settings reset to defaults!', 'reset');
+					showToast(switchuserAdmin.i18n.resetDone || 'Settings reset. Default values are back.', 'reset');
 				} else {
 					showToast(switchuserAdmin.i18n.resetError || 'Could not reset. Please try again.', 'error');
 				}
@@ -441,3 +476,92 @@
 		}
 	} );
 })(jQuery);
+
+/* Save button in the header of every settings card. It stands in for the tab's own Save button:
+ * a click is passed on to it, so saving works as before and still saves the whole tab. */
+( function () {
+	'use strict';
+
+	function init() {
+		var save = document.querySelector( '#sg-save-btn' );
+		var form = save && save.closest( 'form' );
+		if ( ! form ) {
+			return;
+		}
+		// This file can load twice on the settings page (toolbar and page), so add the buttons once.
+		if ( save.hasAttribute( 'data-wc-head-save' ) ) {
+			return;
+		}
+		save.setAttribute( 'data-wc-head-save', '' );
+		var bar = save.closest( '[data-tab-visible]' );
+		var tabs = bar ? bar.getAttribute( 'data-tab-visible' ).split( ',' ) : [];
+		var wanted = '[name^="switchuser"]';
+		var covered = {};
+		var buttons = [];
+		var active = null;
+
+		Array.prototype.forEach.call( form.querySelectorAll( '.sg-card' ), function ( card ) {
+			var panel = card.closest( '[data-panel]' );
+			var tab = panel ? panel.getAttribute( 'data-panel' ) : '';
+			var head = card.querySelector( '.sg-card-header' );
+			if ( ( bar && tabs.indexOf( tab ) === -1 ) || ! head || ! card.querySelector( wanted ) ) {
+				return;
+			}
+			var actions = head.querySelector( '.sg-card-header-actions' );
+			if ( ! actions ) {
+				actions = document.createElement( 'div' );
+				actions.className = 'sg-card-header-actions';
+				head.appendChild( actions );
+			}
+			var button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'wc-head-save';
+			button.textContent = save.textContent.trim();
+			button.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				event.stopPropagation();
+				if ( save.disabled ) {
+					return;
+				}
+				active = button;
+				save.click();
+			} );
+			actions.insertBefore( button, actions.firstChild );
+			buttons.push( button );
+			covered[ tab ] = true;
+		} );
+
+		// The bottom button is hidden only when every tab it serves now has one in a header.
+		var missed = tabs.some( function ( tab ) {
+			return form.querySelector( '[data-panel="' + tab + '"]' ) && ! covered[ tab ];
+		} );
+		if ( ! buttons.length || missed ) {
+			return;
+		}
+		save.style.setProperty( 'display', 'none', 'important' );
+
+		new MutationObserver( function () {
+			// Only the clicked button shows the saving state.
+			if ( active ) {
+				active.disabled = save.disabled;
+				active.textContent = save.textContent.trim();
+			}
+		} ).observe( save, { attributes: true, childList: true, characterData: true, subtree: true } );
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
+	}
+}() );
+
+/* Links elsewhere on the page that open a tab (the Help menu's "Upgrade to Pro"). */
+jQuery( function ( $ ) {
+	$( '.sg-help-item[data-goto-tab]' ).off( 'click.switchuser' ).on( 'click.switchuser', function ( event ) {
+		event.preventDefault();
+		$( '.sg-tab-btn[data-tab="' + $( this ).data( 'goto-tab' ) + '"]' ).trigger( 'click' ).trigger( 'focus' );
+		$( '#sg-help-dropdown' ).attr( 'hidden', '' );
+		$( '#sg-help-btn' ).removeClass( 'is-open' ).attr( 'aria-expanded', 'false' );
+	} );
+} );

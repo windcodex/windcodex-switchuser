@@ -5,7 +5,7 @@
  * Plugin URI:          https://windcodex.com/product/woocommerce-user-switching-plugin/
  * Tagline:				Advanced User Switching with Admin-Only Access Control
  * Description:			Secure one-click user switching for WordPress and WooCommerce with admin-only access control.
- * Version:				1.0.2
+ * Version:				1.0.3
  * Author:				WindCodex
  * Author URI:			https://www.windcodex.com
  * License:				GPL v2 or later
@@ -13,7 +13,7 @@
  * Text Domain:			windcodex-switchuser
  * Domain Path:			/languages
  * Requires at least:	6.9
- * Tested up to:		7.0
+ * Tested up to:		7.2
  * Requires PHP:		8.1
  *
  * @package SwitchUser_Free
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SWITCHUSER_VERSION', '1.0.2' );
+define( 'SWITCHUSER_VERSION', '1.0.3' );
 define( 'SWITCHUSER_PLUGIN_FILE', __FILE__ );
 define( 'SWITCHUSER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SWITCHUSER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -67,7 +67,6 @@ function switchuser_init(): void {
 	if ( is_admin() ) {
 		SwitchUser_Admin::instance();
 		$sg_notices = new SwitchUser_Notices();
-		add_action( 'switchuser_before_settings',         array( $sg_notices, 'render_pro_notice' ),    10 );
 		add_action( 'switchuser_before_settings',         array( $sg_notices, 'render_review_notice' ), 20 );
 		add_action( 'admin_enqueue_scripts',               array( $sg_notices, 'localize_nonce' ) );
 		add_action( 'wp_ajax_switchuser_dismiss_review',  array( $sg_notices, 'ajax_dismiss' ) );

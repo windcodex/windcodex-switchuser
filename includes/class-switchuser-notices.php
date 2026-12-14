@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin notices — Pro upsell banner and review request.
+ * Admin notices — review request.
  *
  * @package SwitchUser_Free
  */
@@ -30,20 +30,6 @@ class SwitchUser_Notices {
 		$this->render_review_notice();
 	}
 
-	public function render_pro_notice(): void {
-		?>
-		<div class="sg-pro-notice">
-			<p class="sg-pro-notice-text">
-				🚀 <strong><?php esc_html_e( 'SwitchUser Pro', 'windcodex-switchuser' ); ?></strong>
-				<?php esc_html_e( '— IP allowlists, locked accounts, idle timeout, scheduled switching windows, re-authentication, email alerts, per-switch notifications, and full audit dashboard.', 'windcodex-switchuser' ); ?>
-			</p>
-			<a href="https://windcodex.com/product/woocommerce-user-switching-plugin/" target="_blank" rel="noopener" class="sg-pro-notice-cta">
-				<?php esc_html_e( 'Explore SwitchUser Pro →', 'windcodex-switchuser' ); ?>
-			</a>
-		</div>
-		<?php
-	}
-
 	public function render_review_notice(): void {
 		if ( get_option( self::REVIEW_DISMISSED_OPTION, '' ) ) {
 			return;
@@ -68,7 +54,7 @@ class SwitchUser_Notices {
 		?>
 		<div class="notice notice-info is-dismissible sg-review-notice" id="sg-review-notice">
 			<p class="sg-review-notice-title">
-				<?php esc_html_e( '⭐ Is SwitchUser making account switching easier?', 'windcodex-switchuser' ); ?>
+				<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg> <?php esc_html_e( 'Is SwitchUser making account switching easier?', 'windcodex-switchuser' ); ?>
 			</p>
 			<p class="sg-review-notice-body">
 				<?php esc_html_e( "You've been using SwitchUser for 7 days — we hope it's saving you time when switching between customer accounts.", 'windcodex-switchuser' ); ?>
@@ -80,10 +66,10 @@ class SwitchUser_Notices {
 				   target="_blank" rel="noopener"
 				   class="sg-review-btn sg-review-btn-primary"
 				   data-sg-review-action="reviewed">
-					<?php esc_html_e( '⭐ Leave a Review', 'windcodex-switchuser' ); ?>
+					<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M12 17.75l-6.17 3.25l1.18-6.87l-5-4.87l6.9-1l3.09-6.26l3.09 6.26l6.9 1l-5 4.87l1.18 6.87z"/></svg> <?php esc_html_e( 'Leave a Review', 'windcodex-switchuser' ); ?>
 				</a>
 				<button type="button" class="sg-review-btn sg-review-btn-secondary" data-sg-review-action="reviewed">
-					<?php esc_html_e( 'I already did ✓', 'windcodex-switchuser' ); ?>
+					<?php esc_html_e( 'I already did', 'windcodex-switchuser' ); ?> <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>
 				</button>
 				<button type="button" class="sg-review-btn sg-review-btn-link" data-sg-review-action="later">
 					<?php esc_html_e( 'Maybe Later', 'windcodex-switchuser' ); ?>
@@ -99,7 +85,7 @@ class SwitchUser_Notices {
 		check_ajax_referer( 'switchuser_dismiss_review', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-switchuser' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-switchuser' ) ), 403 );
 		}
 
 		$action = sanitize_key( $_POST['dismiss_action'] ?? 'later' );

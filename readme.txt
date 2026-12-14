@@ -2,8 +2,8 @@
 Contributors: windcodex
 Tags: user switching, login as user, login as customer, switch user, woocommerce
 Requires at least: 6.9
-Tested up to: 7.0
-Stable tag: 1.0.2
+Tested up to: 7.2
+Stable tag: 1.0.3
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,13 +12,23 @@ Switch to any user or log in as a customer in one click – no passwords. See ex
 
 == Description ==
 
+**See your store exactly as your customers do – switch to any user in one click, no passwords.**
+
 **WindCodex SwitchUser** is a secure, free user switching plugin for WordPress and WooCommerce. Switch into any lower-privilege user account in one click – no passwords, no account resets, no security risk.
 
 Whether you are a **support agent** reproducing a customer bug, a **WooCommerce store owner** checking an order as the buyer, or a **developer** testing member-only content – SwitchUser gives you instant access to any user account and brings you straight back when you are done.
 
 **Security-first design.** Every switch is nonce-verified, role-hierarchy-enforced, and recorded in a signed session cookie. You cannot accidentally switch into an equal-or-higher privilege account.
 
-= Everything in the Free Version =
+= How It Works =
+
+1. Activate SwitchUser – **User Switching** is enabled by default.
+2. Go to the **SwitchUser** settings page in wp-admin and configure which roles can switch.
+3. Click **Switch To** next to any user in the Users list, profile screen, or WooCommerce order screen.
+4. Work in the target account – browse the frontend, check orders, test content.
+5. Click **Switch Back** in the admin bar to return to your original account instantly.
+
+= What's Included =
 
 **One-Click User Switching**
 * Switch from the **Users list** with a single click – no page reloads
@@ -45,7 +55,7 @@ Whether you are a **support agent** reproducing a customer bug, a **WooCommerce 
 * **Switch Off** to end the session permanently and return to your original account
 * Session expires automatically when the configured cookie TTL is reached
 
-= Who Uses SwitchUser? =
+= Who Uses SwitchUser =
 
 * **WordPress support agencies** – debug client accounts without password sharing or account handover
 * **WooCommerce store owners** – review orders from the customer's exact perspective
@@ -78,19 +88,44 @@ SwitchUser Pro adds advanced controls for agencies, enterprise teams, and high-s
 * **Email alerts** – notify admins when a switch session starts or ends
 * **Locked user protection** – prevent switching into flagged or suspended accounts
 
-= How It Works =
-
-1. Activate SwitchUser – **User Switching** is enabled by default.
-2. Go to the **SwitchUser** settings page in wp-admin and configure which roles can switch.
-3. Click **Switch To** next to any user in the Users list, profile screen, or WooCommerce order screen.
-4. Work in the target account – browse the frontend, check orders, test content.
-5. Click **Switch Back** in the admin bar to return to your original account instantly.
-
 = Requirements =
 
 * WordPress 6.0 or higher
 * PHP 8.1 or higher
 * WooCommerce is optional – order-screen switching only appears when WooCommerce is active
+
+= Works With =
+
+* **WordPress 6.0 or newer** with PHP 8.1 or newer
+* **WooCommerce** – optional, order-screen switching appears when WooCommerce is active
+* **Multisite** – compatible with WordPress multisite networks
+* **2FA and membership plugins** – works alongside most, because the login form is bypassed
+
+= Documentation & Support =
+
+* 📖 [SwitchUser documentation](https://docs.windcodex.com/docs/switchuser) – setup guides and settings explained
+* 💬 [Support forum](https://wordpress.org/support/plugin/windcodex-switchuser/) – questions and problems, answered on WordPress.org
+* ⭐ [Leave a review](https://wordpress.org/support/plugin/windcodex-switchuser/reviews/#new-post) – it helps other store owners find the plugin
+
+= More Plugins by WindCodex =
+
+* **[GeoBlock](https://wordpress.org/plugins/windcodex-geoblock/)** – Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries.
+* **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
+* **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
+
+Explore everything at [windcodex.com](https://windcodex.com/).
+
+= Privacy =
+
+SwitchUser never reads, stores, logs or sends passwords. The free version keeps basic switch activity in a signed cookie in the browser, with no persistent audit log. No data is sent to external servers.
+
+= External Services =
+
+SwitchUser does not connect to any external service. Switch sessions are handled on your own site.
+
+= Bundled Third-Party Code =
+
+None. SwitchUser does not bundle third-party libraries, fonts or tracking scripts.
 
 == Installation ==
 
@@ -171,6 +206,12 @@ In the free version, you can restrict who can perform switches by role. Per-user
 
 == Changelog ==
 
+= 1.0.3 =
+* Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
+* Improved: Refreshed settings screen: tab icons, a short status summary at the top of each tab, a Save button in each section header and clearer messages.
+* Improved: New admin menu icon.
+* Improved: Tested with WordPress 7.2.
+
 = 1.0.2 =
 * Added: "Docs" link next to "Settings" on the Plugins screen.
 * Improved: Deleting SwitchUser while SwitchUser Pro is active no longer clears Pro's in-progress switch locks and re-authentication grants.
@@ -191,6 +232,9 @@ In the free version, you can restrict who can perform switches by role. Per-user
 * Multisite compatible. Translation-ready.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Refreshed settings screen and tested with the latest WordPress. No database changes – safe to update.
 
 = 1.0.2 =
 Adds a Docs link on the Plugins screen and Help menu improvements. No database changes – safe to update.

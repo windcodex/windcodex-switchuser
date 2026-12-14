@@ -560,14 +560,14 @@ class SwitchUser_Core {
 			'switchuser-toolbar',
 			SWITCHUSER_PLUGIN_URL . 'admin/assets/admin.css',
 			array(),
-			SWITCHUSER_VERSION
+			SWITCHUSER_VERSION . '.' . filemtime( SWITCHUSER_PLUGIN_DIR . 'admin/assets/admin.css' )
 		);
 
 		wp_enqueue_script(
 			'switchuser-toolbar',
 			SWITCHUSER_PLUGIN_URL . 'admin/assets/admin.js',
 			array( 'jquery' ),
-			SWITCHUSER_VERSION,
+			SWITCHUSER_VERSION . '.' . filemtime( SWITCHUSER_PLUGIN_DIR . 'admin/assets/admin.js' ),
 			true
 		);
 
@@ -591,7 +591,7 @@ class SwitchUser_Core {
 	public function ajax_search_users(): void {
 		check_ajax_referer( 'switchuser_search_users', 'nonce' );
 		if ( ! $this->current_user_can_switch() ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-switchuser' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-switchuser' ) ), 403 );
 		}
 
 		$term = isset( $_POST['term'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['term'] ) ) : '';
@@ -639,7 +639,7 @@ class SwitchUser_Core {
 	public function ajax_get_switch_url(): void {
 		check_ajax_referer( 'switchuser_search_users', 'nonce' );
 		if ( ! $this->current_user_can_switch() ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-switchuser' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-switchuser' ) ), 403 );
 		}
 
 		$target_id = filter_input( INPUT_POST, 'user_id', FILTER_VALIDATE_INT );
@@ -661,7 +661,7 @@ class SwitchUser_Core {
 	public function ajax_quick_switch_user(): void {
 		check_ajax_referer( 'switchuser_search_users', 'nonce' );
 		if ( ! $this->current_user_can_switch() ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'windcodex-switchuser' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You don\'t have access. Ask a site administrator.', 'windcodex-switchuser' ) ), 403 );
 		}
 
 		$target_id = filter_input( INPUT_POST, 'user_id', FILTER_VALIDATE_INT );
