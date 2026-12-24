@@ -1,0 +1,780 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WindCodex SwitchUser 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-switchuser\n"
+"POT-Creation-Date: 2026-12-24T05:11:25+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: windcodex-switchuser\n"
+"PO-Revision-Date: 2026-12-24T05:11:25+00:00\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"Language-Team: French\n"
+
+#: admin/views/settings-page.php:20
+#: includes/class-switchuser-admin.php:33
+#: includes/class-switchuser-admin.php:34
+#: includes/class-switchuser-core.php:316
+msgid "SwitchUser"
+msgstr "SwitchUser"
+
+#: admin/views/settings-page.php:22
+#: admin/views/settings-page.php:62
+#: admin/views/settings-page.php:62
+msgid "General"
+msgstr "Général"
+
+#: admin/views/settings-page.php:27
+msgid "Help"
+msgstr "Aide"
+
+#: admin/views/settings-page.php:31
+msgid "Need a hand?"
+msgstr "Besoin d’aide ?"
+
+#: admin/views/settings-page.php:32
+msgid "SwitchUser help and links"
+msgstr "Aide et liens SwitchUser"
+
+#: admin/views/settings-page.php:36
+msgid "Documentation"
+msgstr "Documentation"
+
+#: admin/views/settings-page.php:41
+msgid "Support Forum"
+msgstr "Forum d’assistance"
+
+#: admin/views/settings-page.php:46
+msgid "Submit a Review"
+msgstr "Donner un avis"
+
+#: admin/views/settings-page.php:51
+msgid "See PRO features"
+msgstr "Voir les fonctions PRO"
+
+#: admin/views/settings-page.php:63
+#: admin/views/settings-page.php:63
+msgid "PRO Features"
+msgstr "Fonctions PRO"
+
+#: admin/views/settings-page.php:75
+msgid "User switching is switched off."
+msgstr "Le changement d’utilisateur est désactivé."
+
+#: admin/views/settings-page.php:76
+msgid "Turn on Enable User Switching to let trusted users switch into customer accounts."
+msgstr "Activez « Autoriser le changement d’utilisateur » pour permettre aux utilisateurs de confiance d’accéder aux comptes clients."
+
+#: admin/views/settings-page.php:78
+msgid "User switching is on."
+msgstr "Le changement d’utilisateur est activé."
+
+#. translators: %s: list of role names
+#: admin/views/settings-page.php:86
+#, php-format
+msgid "Roles that can switch: %s."
+msgstr "Rôles autorisés : %s."
+
+#. translators: %s: list of role names
+#: admin/views/settings-page.php:88
+msgid "Anyone who can edit users can switch."
+msgstr "Toute personne pouvant modifier des utilisateurs peut changer de compte."
+
+#. translators: %s: session length in hours
+#: admin/views/settings-page.php:92
+#, php-format
+msgid "Sessions last %s hour."
+msgid_plural "Sessions last %s hours."
+msgstr[0] "Les sessions durent %s heure."
+msgstr[1] "Les sessions durent %s heures."
+
+#. translators: %s: session length in hours
+#: admin/views/settings-page.php:94
+msgid "Switching into administrators is blocked."
+msgstr "Le changement vers les administrateurs est bloqué."
+
+#. translators: %s: session length in hours
+#: admin/views/settings-page.php:95
+msgid "Switching into administrators is allowed."
+msgstr "Le changement vers les administrateurs est autorisé."
+
+#: admin/views/settings-page.php:111
+msgid "Access Control"
+msgstr "Contrôle d’accès"
+
+#: admin/views/settings-page.php:112
+msgid "Control who can start switch sessions and which accounts can be switched into."
+msgstr "Définissez qui peut démarrer une session et vers quels comptes."
+
+#: admin/views/settings-page.php:118
+msgid "Enable User Switching"
+msgstr "Autoriser le changement d’utilisateur"
+
+#: admin/views/settings-page.php:119
+msgid "Master switch. When disabled nobody can start an impersonation session, regardless of other settings."
+msgstr "Interrupteur principal. Désactivé, personne ne peut démarrer de session d’emprunt d’identité, quels que soient les autres réglages."
+
+#: admin/views/settings-page.php:131
+msgid "Block Switching Into Administrators"
+msgstr "Bloquer le changement vers les administrateurs"
+
+#: admin/views/settings-page.php:132
+msgid "Hard block: no switch session can impersonate an administrator account. Equal-or-higher privilege targets are also denied automatically."
+msgstr "Blocage strict : aucune session ne peut emprunter l’identité d’un administrateur. Les comptes à privilèges égaux ou supérieurs sont aussi refusés automatiquement."
+
+#: admin/views/settings-page.php:144
+msgid "Allowed Switcher Roles"
+msgstr "Rôles autorisés à changer"
+
+#: admin/views/settings-page.php:145
+msgid "Only users with at least one checked role can initiate a switch session. Leave all unchecked to allow any user with the edit_users capability (WordPress default)."
+msgstr "Seuls les utilisateurs ayant au moins un rôle coché peuvent démarrer une session. Ne cochez rien pour autoriser tout utilisateur ayant la capacité edit_users (par défaut dans WordPress)."
+
+#: admin/views/settings-page.php:168
+msgid "Session Duration"
+msgstr "Durée de session"
+
+#: admin/views/settings-page.php:169
+msgid "How many hours the signed switch cookie stays valid (1–168, up to 7 days). Default: 48."
+msgstr "Nombre d’heures de validité du cookie signé (1 à 168, soit 7 jours). Par défaut : 48."
+
+#: admin/views/settings-page.php:179
+msgid "hours"
+msgstr "heures"
+
+#: admin/views/settings-page.php:189
+msgid "Integration Points"
+msgstr "Points d’intégration"
+
+#: admin/views/settings-page.php:190
+msgid "Choose where switch actions appear across WordPress and WooCommerce."
+msgstr "Choisissez où apparaissent les actions dans WordPress et WooCommerce."
+
+#: admin/views/settings-page.php:196
+msgid "Profile Screen Switch"
+msgstr "Changement depuis le profil"
+
+#: admin/views/settings-page.php:197
+msgid "Shows a \"Switch to this user\" button on the user profile edit screen."
+msgstr "Affiche un bouton « Passer sur ce compte » sur l’écran de modification du profil."
+
+#: admin/views/settings-page.php:209
+msgid "WooCommerce Order Screen Switch"
+msgstr "Changement depuis la commande WooCommerce"
+
+#: admin/views/settings-page.php:210
+msgid "Shows a \"Switch to customer\" meta box on WooCommerce order edit screens for quick impersonation."
+msgstr "Affiche un encadré « Passer sur le compte client » sur l’écran de modification des commandes WooCommerce."
+
+#: admin/views/settings-page.php:225
+msgid "Save Settings"
+msgstr "Enregistrer les réglages"
+
+#: admin/views/settings-page.php:226
+msgid "Reset to Defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+#: admin/views/settings-page.php:228
+msgid "Close"
+msgstr "Fermer"
+
+#: admin/views/tab-pro.php:11
+msgid "Get SwitchUser PRO"
+msgstr "Obtenir SwitchUser PRO"
+
+#: admin/views/tab-pro.php:15
+msgid "A customer asks who opened their account"
+msgstr "Un client demande qui a ouvert son compte"
+
+#: admin/views/tab-pro.php:15
+msgid "No log to look at"
+msgstr "Aucun journal à consulter"
+
+#: admin/views/tab-pro.php:15
+msgid "A dated audit log with IP address"
+msgstr "Un journal d’audit daté avec adresse IP"
+
+#: admin/views/tab-pro.php:16
+msgid "Staff forget they are switched in"
+msgstr "L’équipe oublie qu’elle a changé de compte"
+
+#: admin/views/tab-pro.php:16
+msgid "No reminder bar on the shop"
+msgstr "Aucune barre de rappel dans la boutique"
+
+#: admin/views/tab-pro.php:16
+msgid "A front-end bar and switch-back button"
+msgstr "Une barre sur le site et un bouton de retour"
+
+#: admin/views/tab-pro.php:17
+msgid "Switching should happen from the office only"
+msgstr "Le changement doit se faire depuis le bureau uniquement"
+
+#: admin/views/tab-pro.php:17
+msgid "Allowed from anywhere"
+msgstr "Autorisé de partout"
+
+#: admin/views/tab-pro.php:17
+msgid "An IP allowlist and daily hours"
+msgstr "Une liste d’IP autorisées et des horaires"
+
+#: admin/views/tab-pro.php:18
+msgid "Someone walks away mid-session"
+msgstr "Quelqu’un s’absente en pleine session"
+
+#: admin/views/tab-pro.php:18
+msgid "The session runs until it expires"
+msgstr "La session dure jusqu’à expiration"
+
+#: admin/views/tab-pro.php:18
+msgid "Automatic switch-back when idle"
+msgstr "Retour automatique en cas d’inactivité"
+
+#: admin/views/tab-pro.php:23
+msgid "Switching"
+msgstr "Changement de compte"
+
+#: admin/views/tab-pro.php:24
+msgid "From the users list, profiles, orders and the admin bar"
+msgstr "Depuis la liste des utilisateurs, les profils, les commandes et la barre d’administration"
+
+#: admin/views/tab-pro.php:25
+msgid "Choose which roles can switch"
+msgstr "Choisissez les rôles autorisés"
+
+#: admin/views/tab-pro.php:26
+msgid "Session length and administrator protection"
+msgstr "Durée de session et protection des administrateurs"
+
+#: admin/views/tab-pro.php:28
+msgid "Oversight"
+msgstr "Supervision"
+
+#: admin/views/tab-pro.php:29
+msgid "Audit log with export"
+msgstr "Journal d’audit exportable"
+
+#: admin/views/tab-pro.php:30
+msgid "Email notices and weekly summary"
+msgstr "Avis par e-mail et résumé hebdomadaire"
+
+#: admin/views/tab-pro.php:31
+msgid "Front-end bar and switch-back button"
+msgstr "Barre sur le site et bouton de retour"
+
+#: admin/views/tab-pro.php:33
+msgid "Security"
+msgstr "Sécurité"
+
+#: admin/views/tab-pro.php:34
+msgid "IP allowlist and daily hours"
+msgstr "Liste d’IP autorisées et horaires"
+
+#: admin/views/tab-pro.php:35
+msgid "Idle switch-back and password confirmation"
+msgstr "Retour après inactivité et confirmation par mot de passe"
+
+#: admin/views/tab-pro.php:36
+msgid "Locked users and per-person access"
+msgstr "Utilisateurs verrouillés et accès par personne"
+
+#: admin/views/tab-pro.php:41
+msgid "Do I lose my current settings?"
+msgstr "Vais-je perdre mes réglages actuels ?"
+
+#: admin/views/tab-pro.php:41
+msgid "No. PRO uses the same settings as the free plugin."
+msgstr "Non. PRO utilise les mêmes réglages que l’extension gratuite."
+
+#: admin/views/tab-pro.php:42
+msgid "Does the free plugin keep working?"
+msgstr "L’extension gratuite continue-t-elle de fonctionner ?"
+
+#: admin/views/tab-pro.php:42
+msgid "Yes. Nothing in the free plugin is limited or time-bound."
+msgstr "Oui. Rien dans l’extension gratuite n’est limité ni temporaire."
+
+#: admin/views/tab-pro.php:43
+msgid "Are passwords ever shared?"
+msgstr "Les mots de passe sont-ils partagés ?"
+
+#: admin/views/tab-pro.php:43
+msgid "No. Switching never uses or stores the other user's password."
+msgstr "Non. Le changement n’utilise ni n’enregistre le mot de passe de l’autre utilisateur."
+
+#: admin/views/tab-pro.php:44
+msgid "Do I need WooCommerce?"
+msgstr "Ai-je besoin de WooCommerce ?"
+
+#: admin/views/tab-pro.php:44
+msgid "No. WooCommerce only adds switching from the order screen."
+msgstr "Non. WooCommerce ajoute seulement le changement depuis l’écran de commande."
+
+#: admin/views/tab-pro.php:47
+msgid "Yes"
+msgstr "Oui"
+
+#: admin/views/tab-pro.php:48
+msgid "No"
+msgstr "Non"
+
+#: admin/views/tab-pro.php:55
+msgid "New customer offer"
+msgstr "Offre nouveaux clients"
+
+#: admin/views/tab-pro.php:56
+msgid "Take 20% off your first order"
+msgstr "Profitez de 20 % sur votre première commande"
+
+#: admin/views/tab-pro.php:57
+msgid "Enter the code at checkout. One use for each customer. Not valid on sale items."
+msgstr "Saisissez le code lors de la commande. Une utilisation par client. Non valable sur les articles soldés."
+
+#: admin/views/tab-pro.php:61
+msgid "Coupon code"
+msgstr "Code promo"
+
+#: admin/views/tab-pro.php:62
+msgid "Copied"
+msgstr "Copié"
+
+#: admin/views/tab-pro.php:62
+msgid "Copy code"
+msgstr "Copier le code"
+
+#: admin/views/tab-pro.php:70
+msgid "SwitchUser PRO"
+msgstr "SwitchUser PRO"
+
+#: admin/views/tab-pro.php:71
+msgid "Know who switched, and when"
+msgstr "Sachez qui a changé de compte, et quand"
+
+#: admin/views/tab-pro.php:72
+msgid "Add an audit log, an on-screen reminder and tighter rules to the switching you already use."
+msgstr "Ajoutez un journal d’audit, un rappel à l’écran et des règles plus strictes au changement que vous utilisez déjà."
+
+#: admin/views/tab-pro.php:75
+msgid "See what's included"
+msgstr "Voir ce qui est inclus"
+
+#: admin/views/tab-pro.php:78
+#: admin/views/tab-pro.php:210
+msgid "14-day money-back guarantee"
+msgstr "Garantie satisfait ou remboursé 14 jours"
+
+#: admin/views/tab-pro.php:79
+#: admin/views/tab-pro.php:211
+msgid "Priority email support"
+msgstr "Assistance prioritaire par e-mail"
+
+#: admin/views/tab-pro.php:86
+#: admin/views/tab-pro.php:134
+msgid "Audit log"
+msgstr "Journal d’audit"
+
+#: admin/views/tab-pro.php:86
+msgid "Sample"
+msgstr "Exemple"
+
+#: admin/views/tab-pro.php:87
+msgid "Admin switched to Jane"
+msgstr "Admin est passé sur Jane"
+
+#: admin/views/tab-pro.php:87
+msgid "10:42, IP address saved"
+msgstr "10:42, IP enregistrée"
+
+#: admin/views/tab-pro.php:87
+#: admin/views/tab-pro.php:88
+#: admin/views/tab-pro.php:136
+#: admin/views/tab-pro.php:137
+msgid "Logged"
+msgstr "Journalisé"
+
+#: admin/views/tab-pro.php:88
+msgid "Support switched to Sam"
+msgstr "Support est passé sur Sam"
+
+#: admin/views/tab-pro.php:88
+msgid "11:05, IP address saved"
+msgstr "11:05, IP enregistrée"
+
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:148
+msgid "Locked user"
+msgstr "Utilisateur verrouillé"
+
+#: admin/views/tab-pro.php:89
+msgid "Switching is not allowed"
+msgstr "Changement non autorisé"
+
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:148
+msgid "Blocked"
+msgstr "Bloqué"
+
+#: admin/views/tab-pro.php:90
+#: admin/views/tab-pro.php:142
+msgid "Viewing as Jane"
+msgstr "Affichage en tant que Jane"
+
+#: admin/views/tab-pro.php:90
+#: admin/views/tab-pro.php:142
+#: includes/class-switchuser-core.php:522
+msgid "Switch Back"
+msgstr "Revenir"
+
+#: admin/views/tab-pro.php:92
+msgid "Full audit trail"
+msgstr "Piste d’audit complète"
+
+#: admin/views/tab-pro.php:93
+msgid "Weekly summary"
+msgstr "Résumé hebdomadaire"
+
+#: admin/views/tab-pro.php:93
+msgid "Sent to you by email"
+msgstr "Envoyé par e-mail"
+
+#: admin/views/tab-pro.php:98
+msgid "Keep a record"
+msgstr "Gardez une trace"
+
+#: admin/views/tab-pro.php:98
+msgid "Who switched, into whom and from where"
+msgstr "Qui a changé, vers quel compte et d’où"
+
+#: admin/views/tab-pro.php:99
+msgid "Never lose track"
+msgstr "Ne vous perdez plus"
+
+#: admin/views/tab-pro.php:99
+msgid "A bar shows that you are switched in"
+msgstr "Une barre indique que vous avez changé de compte"
+
+#: admin/views/tab-pro.php:100
+msgid "Limit who and when"
+msgstr "Limitez qui et quand"
+
+#: admin/views/tab-pro.php:100
+msgid "IP addresses, hours and locked users"
+msgstr "Adresses IP, horaires et utilisateurs verrouillés"
+
+#: admin/views/tab-pro.php:104
+msgid "Before and after"
+msgstr "Avant et après"
+
+#: admin/views/tab-pro.php:105
+msgid "Stop guessing who switched"
+msgstr "Ne devinez plus qui a changé"
+
+#: admin/views/tab-pro.php:111
+msgid "Your situation"
+msgstr "Votre situation"
+
+#: admin/views/tab-pro.php:112
+#: admin/views/tab-pro.php:120
+msgid "With Free"
+msgstr "Avec la version gratuite"
+
+#: admin/views/tab-pro.php:113
+#: admin/views/tab-pro.php:121
+msgid "With PRO"
+msgstr "Avec PRO"
+
+#: admin/views/tab-pro.php:129
+msgid "What you unlock"
+msgstr "Ce que vous débloquez"
+
+#: admin/views/tab-pro.php:130
+msgid "Oversight for your whole team"
+msgstr "Une supervision pour toute l’équipe"
+
+#: admin/views/tab-pro.php:135
+msgid "See who, into whom, IP, page and time. Export to CSV or JSON and clear old entries."
+msgstr "Voyez qui, vers quel compte, l’IP, la page et l’heure. Exportez en CSV ou JSON et effacez les anciennes entrées."
+
+#: admin/views/tab-pro.php:136
+msgid "Switch to customer"
+msgstr "Passer sur le compte client"
+
+#: admin/views/tab-pro.php:137
+msgid "Switch back"
+msgstr "Revenir"
+
+#: admin/views/tab-pro.php:140
+msgid "Front-end bar"
+msgstr "Barre sur le site"
+
+#: admin/views/tab-pro.php:141
+msgid "Show who you are viewing as, with your own colour, label and button position."
+msgstr "Indiquez en tant que qui vous naviguez, avec votre couleur, libellé et position du bouton."
+
+#: admin/views/tab-pro.php:145
+msgid "Stricter access"
+msgstr "Accès plus strict"
+
+#: admin/views/tab-pro.php:146
+msgid "Ask for a password before privileged switches, lock chosen users and grant access per person."
+msgstr "Demandez un mot de passe avant les changements sensibles, verrouillez des utilisateurs et accordez l’accès par personne."
+
+#: admin/views/tab-pro.php:147
+msgid "Switch into an editor"
+msgstr "Passer sur un éditeur"
+
+#: admin/views/tab-pro.php:147
+msgid "Password needed"
+msgstr "Mot de passe requis"
+
+#: admin/views/tab-pro.php:151
+msgid "Email notices"
+msgstr "Avis par e-mail"
+
+#: admin/views/tab-pro.php:152
+msgid "Get an email when switching happens, or a weekly summary."
+msgstr "Recevez un e-mail à chaque changement, ou un résumé hebdomadaire."
+
+#: admin/views/tab-pro.php:153
+msgid "Switch started"
+msgstr "Session démarrée"
+
+#: admin/views/tab-pro.php:153
+msgid "Email sent"
+msgstr "E-mail envoyé"
+
+#: admin/views/tab-pro.php:154
+msgid "Every week"
+msgstr "Chaque semaine"
+
+#: admin/views/tab-pro.php:154
+msgid "Summary"
+msgstr "Résumé"
+
+#: admin/views/tab-pro.php:159
+msgid "Compare"
+msgstr "Comparer"
+
+#: admin/views/tab-pro.php:160
+msgid "Free vs PRO, side by side"
+msgstr "Gratuit et PRO, côte à côte"
+
+#: admin/views/tab-pro.php:166
+msgid "Feature"
+msgstr "Fonction"
+
+#: admin/views/tab-pro.php:167
+msgid "Free"
+msgstr "Gratuit"
+
+#: admin/views/tab-pro.php:167
+msgid "Your plan"
+msgstr "Votre offre"
+
+#: admin/views/tab-pro.php:168
+msgid "PRO"
+msgstr "PRO"
+
+#: admin/views/tab-pro.php:168
+msgid "Recommended"
+msgstr "Recommandé"
+
+#: admin/views/tab-pro.php:190
+msgid "Questions before you buy"
+msgstr "Questions avant d’acheter"
+
+#: admin/views/tab-pro.php:207
+msgid "Help customers, and keep a record."
+msgstr "Aidez vos clients et gardez une trace."
+
+#: admin/views/tab-pro.php:208
+msgid "Your current settings move to PRO."
+msgstr "Vos réglages actuels sont repris dans PRO."
+
+#: admin/views/tab-pro.php:213
+msgid "Get started with PRO"
+msgstr "Commencer avec PRO"
+
+#: includes/class-switchuser-admin.php:117
+msgid "Saving..."
+msgstr "Enregistrement..."
+
+#: includes/class-switchuser-admin.php:118
+msgid "Settings saved. Your changes are live."
+msgstr "Réglages enregistrés. Vos modifications sont en ligne."
+
+#: includes/class-switchuser-admin.php:119
+msgid "Could not save. Please try again."
+msgstr "Impossible d’enregistrer. Veuillez réessayer."
+
+#: includes/class-switchuser-admin.php:120
+msgid "Resetting..."
+msgstr "Réinitialisation..."
+
+#: includes/class-switchuser-admin.php:121
+msgid "Settings reset. Default values are back."
+msgstr "Réglages réinitialisés. Les valeurs par défaut sont rétablies."
+
+#: includes/class-switchuser-admin.php:122
+msgid "Reset all settings to their default values? This cannot be undone."
+msgstr "Rétablir les valeurs par défaut de tous les réglages ? Cette action est irréversible."
+
+#: includes/class-switchuser-admin.php:123
+msgid "Could not reset. Please try again."
+msgstr "Impossible de réinitialiser. Veuillez réessayer."
+
+#: includes/class-switchuser-admin.php:131
+msgid "You do not have permission to access this page."
+msgstr "Vous n’avez pas l’autorisation d’accéder à cette page."
+
+#: includes/class-switchuser-admin.php:141
+#: includes/class-switchuser-admin.php:160
+#: includes/class-switchuser-core.php:594
+#: includes/class-switchuser-core.php:642
+#: includes/class-switchuser-core.php:664
+#: includes/class-switchuser-notices.php:88
+msgid "You don't have access. Ask a site administrator."
+msgstr "Vous n’avez pas accès. Demandez à un administrateur du site."
+
+#: includes/class-switchuser-admin.php:171
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-switchuser-admin.php:172
+msgid "Docs"
+msgstr "Documentation"
+
+#: includes/class-switchuser-core.php:160
+#: includes/class-switchuser-core.php:649
+#: includes/class-switchuser-core.php:671
+msgid "Target user not found."
+msgstr "Utilisateur cible introuvable."
+
+#: includes/class-switchuser-core.php:164
+msgid "You are not allowed to switch to this user."
+msgstr "Vous n’êtes pas autorisé à passer sur cet utilisateur."
+
+#: includes/class-switchuser-core.php:209
+#: includes/class-switchuser-core.php:253
+msgid "No switch session found."
+msgstr "Aucune session de changement trouvée."
+
+#: includes/class-switchuser-core.php:217
+msgid "Original account no longer exists."
+msgstr "Le compte d’origine n’existe plus."
+
+#: includes/class-switchuser-core.php:290
+msgid "Switch To"
+msgstr "Passer sur"
+
+#: includes/class-switchuser-core.php:317
+msgid "Impersonation"
+msgstr "Emprunt d’identité"
+
+#: includes/class-switchuser-core.php:318
+msgid "Switch to this user"
+msgstr "Passer sur ce compte"
+
+#: includes/class-switchuser-core.php:358
+#: includes/class-switchuser-core.php:369
+#: includes/class-switchuser-core.php:483
+msgid "Switch to Customer"
+msgstr "Passer sur le compte client"
+
+#: includes/class-switchuser-core.php:401
+msgid "Order not found."
+msgstr "Commande introuvable."
+
+#: includes/class-switchuser-core.php:407
+msgid "This order is from a guest customer."
+msgstr "Cette commande provient d’un client invité."
+
+#: includes/class-switchuser-core.php:413
+msgid "Customer account not found."
+msgstr "Compte client introuvable."
+
+#. translators: %s: URL to the SwitchUser settings page
+#: includes/class-switchuser-core.php:425
+#, php-format
+msgid "User switching is <strong>disabled</strong>. Enable it in <a href=\"%s\">SwitchUser Settings</a>."
+msgstr "Le changement d’utilisateur est <strong>désactivé</strong>. Activez-le dans les <a href=\"%s\">réglages SwitchUser</a>."
+
+#: includes/class-switchuser-core.php:434
+msgid "Switching into administrator accounts is blocked by your settings."
+msgstr "Vos réglages bloquent le changement vers les comptes administrateur."
+
+#: includes/class-switchuser-core.php:439
+msgid "You cannot switch into an account with equal or higher privileges than your own."
+msgstr "Vous ne pouvez pas passer sur un compte à privilèges égaux ou supérieurs aux vôtres."
+
+#: includes/class-switchuser-core.php:443
+msgid "You do not have permission to switch to this customer."
+msgstr "Vous n’avez pas l’autorisation de passer sur ce client."
+
+#. translators: %s: user display name
+#: includes/class-switchuser-core.php:498
+#, php-format
+msgid "Viewing as %s"
+msgstr "Affichage en tant que %s"
+
+#: includes/class-switchuser-core.php:531
+msgid "Switch Off"
+msgstr "Se déconnecter"
+
+#: includes/class-switchuser-core.php:544
+msgid "Switch User"
+msgstr "Changer d’utilisateur"
+
+#: includes/class-switchuser-core.php:582
+msgid "Search user..."
+msgstr "Rechercher un utilisateur..."
+
+#: includes/class-switchuser-core.php:583
+msgid "No matching users found."
+msgstr "Aucun utilisateur trouvé."
+
+#: includes/class-switchuser-core.php:584
+msgid "Pick a result by number:"
+msgstr "Choisissez un résultat par numéro :"
+
+#: includes/class-switchuser-core.php:585
+msgid "Searching..."
+msgstr "Recherche..."
+
+#: includes/class-switchuser-core.php:737
+msgid "You switched off your session."
+msgstr "Vous avez fermé temporairement votre session."
+
+#: includes/class-switchuser-core.php:738
+msgid "Switch back now"
+msgstr "Revenir maintenant"
+
+#: includes/class-switchuser-notices.php:57
+msgid "Is SwitchUser making account switching easier?"
+msgstr "SwitchUser vous simplifie-t-il le changement de compte ?"
+
+#: includes/class-switchuser-notices.php:60
+msgid "You've been using SwitchUser for 7 days — we hope it's saving you time when switching between customer accounts."
+msgstr "Vous utilisez SwitchUser depuis 7 jours. Nous espérons qu’il vous fait gagner du temps entre les comptes clients."
+
+#: includes/class-switchuser-notices.php:62
+msgid "If it's been helpful, a quick review on WordPress.org takes less than 2 minutes and helps thousands of other store owners find the plugin."
+msgstr "S’il vous a été utile, un avis rapide sur WordPress.org prend moins de 2 minutes et aide des milliers de boutiques à trouver l’extension."
+
+#: includes/class-switchuser-notices.php:69
+msgid "Leave a Review"
+msgstr "Laisser un avis"
+
+#: includes/class-switchuser-notices.php:72
+msgid "I already did"
+msgstr "C’est déjà fait"
+
+#: includes/class-switchuser-notices.php:75
+msgid "Maybe Later"
+msgstr "Peut-être plus tard"
+
+#. translators: %s: SwitchUser Pro plugin URL
+#: windcodex-switchuser.php:53
+msgid "<strong>WindCodex SwitchUser</strong> cannot be activated while <strong>SwitchUser Pro</strong> is active."
+msgstr "<strong>WindCodex SwitchUser</strong> ne peut pas être activé tant que <strong>SwitchUser Pro</strong> est actif."

@@ -5,23 +5,23 @@
  * Plugin URI:          https://windcodex.com/product/woocommerce-user-switching-plugin/
  * Tagline:				Advanced User Switching with Admin-Only Access Control
  * Description:			Secure one-click user switching for WordPress and WooCommerce with admin-only access control.
- * Version:				1.0.3
+ * Version:				1.0.4
  * Author:				WindCodex
  * Author URI:			https://www.windcodex.com
  * License:				GPL v2 or later
  * License URI:			https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:			windcodex-switchuser
  * Domain Path:			/languages
- * Requires at least:	6.9
+ * Requires at least:	6.0
  * Tested up to:		7.2
- * Requires PHP:		8.1
+ * Requires PHP:		7.4
  *
  * @package SwitchUser_Free
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SWITCHUSER_VERSION', '1.0.3' );
+define( 'SWITCHUSER_VERSION', '1.0.4' );
 define( 'SWITCHUSER_PLUGIN_FILE', __FILE__ );
 define( 'SWITCHUSER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SWITCHUSER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -32,6 +32,13 @@ if ( ! defined( 'SWITCHUSER_PLUGIN_BASE' ) ) {
 require_once SWITCHUSER_PLUGIN_DIR . 'includes/class-switchuser-core.php';
 require_once SWITCHUSER_PLUGIN_DIR . 'includes/class-switchuser-admin.php';
 require_once SWITCHUSER_PLUGIN_DIR . 'includes/class-switchuser-notices.php';
+
+// --- Translations ---------------------------------------------
+
+function switchuser_load_textdomain(): void {
+	load_plugin_textdomain( 'windcodex-switchuser', false, dirname( plugin_basename( SWITCHUSER_PLUGIN_FILE ) ) . '/languages' );
+}
+add_action( 'init', 'switchuser_load_textdomain' );
 
 // --- Pro Active check ---------------------------------------------
 

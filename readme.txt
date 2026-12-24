@@ -1,14 +1,14 @@
 === WindCodex SwitchUser – User Switching and Login as Customer for WooCommerce ===
 Contributors: windcodex
 Tags: user switching, login as user, login as customer, switch user, woocommerce
-Requires at least: 6.9
+Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.3
-Requires PHP: 8.1
+Stable tag: 1.0.4
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Switch to any user or log in as a customer in one click – no passwords. See exactly what they see, then switch back. Audit log included.
+Switch to any user or log in as a customer in one click, no passwords. See what they see, then switch back. WooCommerce-ready, audit log.
 
 == Description ==
 
@@ -91,12 +91,12 @@ SwitchUser Pro adds advanced controls for agencies, enterprise teams, and high-s
 = Requirements =
 
 * WordPress 6.0 or higher
-* PHP 8.1 or higher
+* PHP 7.4 or higher
 * WooCommerce is optional – order-screen switching only appears when WooCommerce is active
 
 = Works With =
 
-* **WordPress 6.0 or newer** with PHP 8.1 or newer
+* **WordPress 6.0 or newer** with PHP 7.4 or newer
 * **WooCommerce** – optional, order-screen switching appears when WooCommerce is active
 * **Multisite** – compatible with WordPress multisite networks
 * **2FA and membership plugins** – works alongside most, because the login form is bypassed
@@ -109,6 +109,7 @@ SwitchUser Pro adds advanced controls for agencies, enterprise teams, and high-s
 
 = More Plugins by WindCodex =
 
+* **[AI Agent Control](https://wordpress.org/plugins/windcodex-ai-agent-control/)** – Control what Claude, ChatGPT and other AI apps can do on your site: per-tool permissions, activity log and a kill switch.
 * **[GeoBlock](https://wordpress.org/plugins/windcodex-geoblock/)** – Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries.
 * **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
 * **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
@@ -206,6 +207,11 @@ In the free version, you can restrict who can perform switches by role. Per-user
 
 == Changelog ==
 
+= 1.0.4 =
+* New: Spanish, French, German, Italian, Dutch and Brazilian Portuguese translations.
+* New: a first-order offer box (20% off with code WELCOME20) at the top of the PRO tab.
+* Changed: Lowered the minimum requirements to WordPress 6.0 and PHP 7.4 so more sites can use it.
+
 = 1.0.3 =
 * Added: "PRO Features" tab that shows what the PRO edition adds. It replaces the PRO banner on the settings page.
 * Improved: Refreshed settings screen: tab icons, a short status summary at the top of each tab, a Save button in each section header and clearer messages.
@@ -232,6 +238,9 @@ In the free version, you can restrict who can perform switches by role. Per-user
 * Multisite compatible. Translation-ready.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Now works on PHP 7.4 and WordPress 6.0 or newer, and adds a first-order offer on the PRO tab. Adds six translations. No database changes – safe to update.
 
 = 1.0.3 =
 Refreshed settings screen and tested with the latest WordPress. No database changes – safe to update.

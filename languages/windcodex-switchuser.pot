@@ -1,43 +1,12 @@
-# Copyright (C) 2026 WindCodex
-# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WindCodex SwitchUser 1.0.2\n"
+"Project-Id-Version: WindCodex SwitchUser 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/windcodex-switchuser\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-12-24T05:11:25+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T06:26:00+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: custom pot script\n"
 "X-Domain: windcodex-switchuser\n"
-
-#. Plugin Name of the plugin
-#: windcodex-switchuser.php
-msgid "WindCodex SwitchUser"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: windcodex-switchuser.php
-msgid "https://windcodex.com/product/woocommerce-user-switching-plugin/"
-msgstr ""
-
-#. Description of the plugin
-#: windcodex-switchuser.php
-msgid "Secure one-click user switching for WordPress and WooCommerce with admin-only access control."
-msgstr ""
-
-#. Author of the plugin
-#: windcodex-switchuser.php
-msgid "WindCodex"
-msgstr ""
-
-#. Author URI of the plugin
-#: windcodex-switchuser.php
-msgid "https://www.windcodex.com"
-msgstr ""
 
 #: admin/views/settings-page.php:20
 #: includes/class-switchuser-admin.php:33
@@ -47,6 +16,7 @@ msgid "SwitchUser"
 msgstr ""
 
 #: admin/views/settings-page.php:22
+#: admin/views/settings-page.php:62
 #: admin/views/settings-page.php:62
 msgid "General"
 msgstr ""
@@ -79,6 +49,7 @@ msgstr ""
 msgid "See PRO features"
 msgstr ""
 
+#: admin/views/settings-page.php:63
 #: admin/views/settings-page.php:63
 msgid "PRO Features"
 msgstr ""
@@ -119,6 +90,7 @@ msgstr[1] ""
 msgid "Switching into administrators is blocked."
 msgstr ""
 
+#. translators: %s: session length in hours
 #: admin/views/settings-page.php:95
 msgid "Switching into administrators is allowed."
 msgstr ""
@@ -343,256 +315,280 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: admin/views/tab-pro.php:54
-msgid "SwitchUser PRO"
-msgstr ""
-
 #: admin/views/tab-pro.php:55
-msgid "Know who switched, and when"
+msgid "New customer offer"
 msgstr ""
 
 #: admin/views/tab-pro.php:56
-msgid "Add an audit log, an on-screen reminder and tighter rules to the switching you already use."
+msgid "Take 20% off your first order"
 msgstr ""
 
-#: admin/views/tab-pro.php:59
-msgid "See what's included"
+#: admin/views/tab-pro.php:57
+msgid "Enter the code at checkout. One use for each customer. Not valid on sale items."
+msgstr ""
+
+#: admin/views/tab-pro.php:61
+msgid "Coupon code"
 msgstr ""
 
 #: admin/views/tab-pro.php:62
-#: admin/views/tab-pro.php:194
+msgid "Copied"
+msgstr ""
+
+#: admin/views/tab-pro.php:62
+msgid "Copy code"
+msgstr ""
+
+#: admin/views/tab-pro.php:70
+msgid "SwitchUser PRO"
+msgstr ""
+
+#: admin/views/tab-pro.php:71
+msgid "Know who switched, and when"
+msgstr ""
+
+#: admin/views/tab-pro.php:72
+msgid "Add an audit log, an on-screen reminder and tighter rules to the switching you already use."
+msgstr ""
+
+#: admin/views/tab-pro.php:75
+msgid "See what's included"
+msgstr ""
+
+#: admin/views/tab-pro.php:78
+#: admin/views/tab-pro.php:210
 msgid "14-day money-back guarantee"
 msgstr ""
 
-#: admin/views/tab-pro.php:63
-#: admin/views/tab-pro.php:195
+#: admin/views/tab-pro.php:79
+#: admin/views/tab-pro.php:211
 msgid "Priority email support"
 msgstr ""
 
-#: admin/views/tab-pro.php:70
-#: admin/views/tab-pro.php:118
+#: admin/views/tab-pro.php:86
+#: admin/views/tab-pro.php:134
 msgid "Audit log"
 msgstr ""
 
-#: admin/views/tab-pro.php:70
+#: admin/views/tab-pro.php:86
 msgid "Sample"
 msgstr ""
 
-#: admin/views/tab-pro.php:71
+#: admin/views/tab-pro.php:87
 msgid "Admin switched to Jane"
 msgstr ""
 
-#: admin/views/tab-pro.php:71
+#: admin/views/tab-pro.php:87
 msgid "10:42, IP address saved"
 msgstr ""
 
-#: admin/views/tab-pro.php:71
-#: admin/views/tab-pro.php:72
-#: admin/views/tab-pro.php:120
-#: admin/views/tab-pro.php:121
+#: admin/views/tab-pro.php:87
+#: admin/views/tab-pro.php:88
+#: admin/views/tab-pro.php:136
+#: admin/views/tab-pro.php:137
 msgid "Logged"
 msgstr ""
 
-#: admin/views/tab-pro.php:72
+#: admin/views/tab-pro.php:88
 msgid "Support switched to Sam"
 msgstr ""
 
-#: admin/views/tab-pro.php:72
+#: admin/views/tab-pro.php:88
 msgid "11:05, IP address saved"
 msgstr ""
 
-#: admin/views/tab-pro.php:73
-#: admin/views/tab-pro.php:132
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:148
 msgid "Locked user"
 msgstr ""
 
-#: admin/views/tab-pro.php:73
+#: admin/views/tab-pro.php:89
 msgid "Switching is not allowed"
 msgstr ""
 
-#: admin/views/tab-pro.php:73
-#: admin/views/tab-pro.php:132
+#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:148
 msgid "Blocked"
 msgstr ""
 
-#: admin/views/tab-pro.php:74
-#: admin/views/tab-pro.php:126
+#: admin/views/tab-pro.php:90
+#: admin/views/tab-pro.php:142
 msgid "Viewing as Jane"
 msgstr ""
 
-#: admin/views/tab-pro.php:74
-#: admin/views/tab-pro.php:126
+#: admin/views/tab-pro.php:90
+#: admin/views/tab-pro.php:142
 #: includes/class-switchuser-core.php:522
 msgid "Switch Back"
 msgstr ""
 
-#: admin/views/tab-pro.php:76
+#: admin/views/tab-pro.php:92
 msgid "Full audit trail"
 msgstr ""
 
-#: admin/views/tab-pro.php:77
+#: admin/views/tab-pro.php:93
 msgid "Weekly summary"
 msgstr ""
 
-#: admin/views/tab-pro.php:77
+#: admin/views/tab-pro.php:93
 msgid "Sent to you by email"
 msgstr ""
 
-#: admin/views/tab-pro.php:82
+#: admin/views/tab-pro.php:98
 msgid "Keep a record"
 msgstr ""
 
-#: admin/views/tab-pro.php:82
+#: admin/views/tab-pro.php:98
 msgid "Who switched, into whom and from where"
 msgstr ""
 
-#: admin/views/tab-pro.php:83
+#: admin/views/tab-pro.php:99
 msgid "Never lose track"
 msgstr ""
 
-#: admin/views/tab-pro.php:83
+#: admin/views/tab-pro.php:99
 msgid "A bar shows that you are switched in"
 msgstr ""
 
-#: admin/views/tab-pro.php:84
+#: admin/views/tab-pro.php:100
 msgid "Limit who and when"
 msgstr ""
 
-#: admin/views/tab-pro.php:84
+#: admin/views/tab-pro.php:100
 msgid "IP addresses, hours and locked users"
 msgstr ""
 
-#: admin/views/tab-pro.php:88
+#: admin/views/tab-pro.php:104
 msgid "Before and after"
 msgstr ""
 
-#: admin/views/tab-pro.php:89
+#: admin/views/tab-pro.php:105
 msgid "Stop guessing who switched"
 msgstr ""
 
-#: admin/views/tab-pro.php:95
+#: admin/views/tab-pro.php:111
 msgid "Your situation"
 msgstr ""
 
-#: admin/views/tab-pro.php:96
-#: admin/views/tab-pro.php:104
+#: admin/views/tab-pro.php:112
+#: admin/views/tab-pro.php:120
 msgid "With Free"
 msgstr ""
 
-#: admin/views/tab-pro.php:97
-#: admin/views/tab-pro.php:105
+#: admin/views/tab-pro.php:113
+#: admin/views/tab-pro.php:121
 msgid "With PRO"
 msgstr ""
 
-#: admin/views/tab-pro.php:113
+#: admin/views/tab-pro.php:129
 msgid "What you unlock"
 msgstr ""
 
-#: admin/views/tab-pro.php:114
+#: admin/views/tab-pro.php:130
 msgid "Oversight for your whole team"
 msgstr ""
 
-#: admin/views/tab-pro.php:119
+#: admin/views/tab-pro.php:135
 msgid "See who, into whom, IP, page and time. Export to CSV or JSON and clear old entries."
 msgstr ""
 
-#: admin/views/tab-pro.php:120
+#: admin/views/tab-pro.php:136
 msgid "Switch to customer"
 msgstr ""
 
-#: admin/views/tab-pro.php:121
+#: admin/views/tab-pro.php:137
 msgid "Switch back"
 msgstr ""
 
-#: admin/views/tab-pro.php:124
+#: admin/views/tab-pro.php:140
 msgid "Front-end bar"
 msgstr ""
 
-#: admin/views/tab-pro.php:125
+#: admin/views/tab-pro.php:141
 msgid "Show who you are viewing as, with your own colour, label and button position."
 msgstr ""
 
-#: admin/views/tab-pro.php:129
+#: admin/views/tab-pro.php:145
 msgid "Stricter access"
 msgstr ""
 
-#: admin/views/tab-pro.php:130
+#: admin/views/tab-pro.php:146
 msgid "Ask for a password before privileged switches, lock chosen users and grant access per person."
 msgstr ""
 
-#: admin/views/tab-pro.php:131
+#: admin/views/tab-pro.php:147
 msgid "Switch into an editor"
 msgstr ""
 
-#: admin/views/tab-pro.php:131
+#: admin/views/tab-pro.php:147
 msgid "Password needed"
 msgstr ""
 
-#: admin/views/tab-pro.php:135
+#: admin/views/tab-pro.php:151
 msgid "Email notices"
 msgstr ""
 
-#: admin/views/tab-pro.php:136
+#: admin/views/tab-pro.php:152
 msgid "Get an email when switching happens, or a weekly summary."
 msgstr ""
 
-#: admin/views/tab-pro.php:137
+#: admin/views/tab-pro.php:153
 msgid "Switch started"
 msgstr ""
 
-#: admin/views/tab-pro.php:137
+#: admin/views/tab-pro.php:153
 msgid "Email sent"
 msgstr ""
 
-#: admin/views/tab-pro.php:138
+#: admin/views/tab-pro.php:154
 msgid "Every week"
 msgstr ""
 
-#: admin/views/tab-pro.php:138
+#: admin/views/tab-pro.php:154
 msgid "Summary"
 msgstr ""
 
-#: admin/views/tab-pro.php:143
+#: admin/views/tab-pro.php:159
 msgid "Compare"
 msgstr ""
 
-#: admin/views/tab-pro.php:144
+#: admin/views/tab-pro.php:160
 msgid "Free vs PRO, side by side"
 msgstr ""
 
-#: admin/views/tab-pro.php:150
+#: admin/views/tab-pro.php:166
 msgid "Feature"
 msgstr ""
 
-#: admin/views/tab-pro.php:151
+#: admin/views/tab-pro.php:167
 msgid "Free"
 msgstr ""
 
-#: admin/views/tab-pro.php:151
+#: admin/views/tab-pro.php:167
 msgid "Your plan"
 msgstr ""
 
-#: admin/views/tab-pro.php:152
+#: admin/views/tab-pro.php:168
 msgid "PRO"
 msgstr ""
 
-#: admin/views/tab-pro.php:152
+#: admin/views/tab-pro.php:168
 msgid "Recommended"
 msgstr ""
 
-#: admin/views/tab-pro.php:174
+#: admin/views/tab-pro.php:190
 msgid "Questions before you buy"
 msgstr ""
 
-#: admin/views/tab-pro.php:191
+#: admin/views/tab-pro.php:207
 msgid "Help customers, and keep a record."
 msgstr ""
 
-#: admin/views/tab-pro.php:192
+#: admin/views/tab-pro.php:208
 msgid "Your current settings move to PRO."
 msgstr ""
 
-#: admin/views/tab-pro.php:197
+#: admin/views/tab-pro.php:213
 msgid "Get started with PRO"
 msgstr ""
 
