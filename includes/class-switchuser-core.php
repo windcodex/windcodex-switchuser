@@ -51,7 +51,8 @@ class SwitchUser_Core {
 		add_action( 'wp_ajax_switchuser_search_users', array( $this, 'ajax_search_users' ) );
 		add_action( 'wp_ajax_switchuser_get_switch_url', array( $this, 'ajax_get_switch_url' ) );
 		add_action( 'wp_ajax_switchuser_quick_switch_user', array( $this, 'ajax_quick_switch_user' ) );
-		add_action( 'login_message', array( $this, 'render_login_switchback_notice' ) );
+		add_action( 'wp_logout', array( $this, 'clear_origin_cookie' ) );
+		add_action( 'wp_footer', array( $this, 'render_front_switch_back' ), 20 );
 		add_action( 'current_screen', array( $this, 'maybe_render_wc_order_switch' ) );
 	}
 
@@ -169,19 +170,20 @@ class SwitchUser_Core {
 		$origin_id     = ! empty( $origin_cookie['origin_id'] ) ? (int) $origin_cookie['origin_id'] : $current_id;
 		$actor_id      = ! empty( $origin_cookie['actor_id'] ) ? (int) $origin_cookie['actor_id'] : $current_id;
 
+		$origin_token = ! empty( $origin_cookie['origin_token'] ) ? (string) $origin_cookie['origin_token'] : wp_get_session_token();
+		$remember     = isset( $origin_cookie['remember'] ) ? (bool) $origin_cookie['remember'] : $this->is_remembered_login( $current_id );
+		$this->sign_in_as( $target_id, $remember );
+
 		$this->write_origin_cookie(
 			array(
-				'origin_id'   => $origin_id,
-				'actor_id'    => $actor_id,
-				'switched_to' => $target_id,
-				'is_off'      => 0,
+				'origin_id'    => $origin_id,
+				'actor_id'     => $actor_id,
+				'switched_to'  => $target_id,
+				'token'        => hash( 'sha256', wp_get_session_token() ),
+				'origin_token' => $origin_token,
+				'remember'     => $remember,
 			)
 		);
-
-		$use_secure_auth_cookie = $this->should_use_secure_cookie();
-		wp_clear_auth_cookie();
-		wp_set_auth_cookie( $target_id, true, $use_secure_auth_cookie );
-		wp_set_current_user( $target_id );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress login hook.
 		do_action( 'wp_login', $target->user_login, $target );
 
@@ -217,10 +219,7 @@ class SwitchUser_Core {
 			wp_die( esc_html__( 'Original account no longer exists.', 'windcodex-switchuser' ) );
 		}
 
-		$use_secure_auth_cookie = $this->should_use_secure_cookie();
-		wp_clear_auth_cookie();
-		wp_set_auth_cookie( $origin_id, true, $use_secure_auth_cookie );
-		wp_set_current_user( $origin_id );
+		$this->sign_in_as( $origin_id, ! empty( $cookie['remember'] ) );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress login hook.
 		do_action( 'wp_login', $origin->user_login, $origin );
 		$this->clear_origin_cookie();
@@ -253,9 +252,7 @@ class SwitchUser_Core {
 			wp_die( esc_html__( 'No switch session found.', 'windcodex-switchuser' ) );
 		}
 
-		$cookie['is_off'] = 1;
 		$this->log_switch_event( 'switch_off', ! empty( $cookie['actor_id'] ) ? (int) $cookie['actor_id'] : (int) $cookie['origin_id'], get_current_user_id(), (int) $cookie['origin_id'] );
-		$this->write_origin_cookie( $cookie );
 		wp_logout();
 
 		$target = wp_login_url();
@@ -679,19 +676,20 @@ class SwitchUser_Core {
 		$origin_id     = ! empty( $origin_cookie['origin_id'] ) ? (int) $origin_cookie['origin_id'] : $current_id;
 		$actor_id      = ! empty( $origin_cookie['actor_id'] ) ? (int) $origin_cookie['actor_id'] : $current_id;
 
+		$origin_token = ! empty( $origin_cookie['origin_token'] ) ? (string) $origin_cookie['origin_token'] : wp_get_session_token();
+		$remember     = isset( $origin_cookie['remember'] ) ? (bool) $origin_cookie['remember'] : $this->is_remembered_login( $current_id );
+		$this->sign_in_as( $target_id, $remember );
+
 		$this->write_origin_cookie(
 			array(
-				'origin_id'   => $origin_id,
-				'actor_id'    => $actor_id,
-				'switched_to' => $target_id,
-				'is_off'      => 0,
+				'origin_id'    => $origin_id,
+				'actor_id'     => $actor_id,
+				'switched_to'  => $target_id,
+				'token'        => hash( 'sha256', wp_get_session_token() ),
+				'origin_token' => $origin_token,
+				'remember'     => $remember,
 			)
 		);
-
-		$use_secure_auth_cookie = $this->should_use_secure_cookie();
-		wp_clear_auth_cookie();
-		wp_set_auth_cookie( $target_id, true, $use_secure_auth_cookie );
-		wp_set_current_user( $target_id );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress login hook.
 		do_action( 'wp_login', $target->user_login, $target );
 
@@ -722,10 +720,12 @@ class SwitchUser_Core {
 		);
 	}
 
-	public function render_login_switchback_notice( string $message ): string {
-		$cookie = $this->read_origin_cookie();
-		if ( empty( $cookie['origin_id'] ) || empty( $cookie['is_off'] ) ) {
-			return $message;
+	/**
+	 * Switch Back button for pages without the admin bar, such as a customer's pages on WooCommerce.
+	 */
+	public function render_front_switch_back(): void {
+		if ( is_admin_bar_showing() || empty( $this->read_origin_cookie()['origin_id'] ) ) {
+			return;
 		}
 
 		$url = wp_nonce_url(
@@ -733,12 +733,7 @@ class SwitchUser_Core {
 			'switchuser_switch_back'
 		);
 
-		$notice  = '<p class="message switchuser-login-notice">';
-		$notice .= esc_html__( 'You switched off your session.', 'windcodex-switchuser' ) . ' ';
-		$notice .= '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Switch back now', 'windcodex-switchuser' ) . '</a>';
-		$notice .= '</p>';
-
-		return $notice . $message;
+		echo '<a class="switchuser-front-back" href="' . esc_url( $url ) . '" style="position:fixed;right:16px;bottom:16px;z-index:999999;padding:12px 20px;border-radius:999px;background:#2e266d;color:#fff;font:600 14px/1 sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);">' . esc_html__( 'Switch Back', 'windcodex-switchuser' ) . '</a>';
 	}
 
 	public function get_request_ip(): string {
@@ -783,7 +778,51 @@ class SwitchUser_Core {
 			return array();
 		}
 
+		if ( ! $this->is_switch_session_current( $data ) ) {
+			return array();
+		}
+
 		return $data;
+	}
+
+	/**
+	 * A switch belongs to one login and ends with it, so the next person on this browser
+	 * can't switch back. The original login must still be valid too.
+	 */
+	private function is_switch_session_current( array $data ): bool {
+		$user_id = (int) wp_validate_auth_cookie( '', 'logged_in' );
+		if ( ! $user_id || (int) ( $data['switched_to'] ?? 0 ) !== $user_id || empty( $data['token'] ) || empty( $data['origin_token'] ) ) {
+			return false;
+		}
+		if ( ! hash_equals( (string) $data['token'], hash( 'sha256', wp_get_session_token() ) ) ) {
+			return false;
+		}
+
+		return WP_Session_Tokens::get_instance( (int) ( $data['origin_id'] ?? 0 ) )->verify( (string) $data['origin_token'] );
+	}
+
+	/** Whether the current login was made with "Remember Me": it then lasts longer than a normal one. */
+	private function is_remembered_login( int $user_id ): bool {
+		$session = WP_Session_Tokens::get_instance( $user_id )->get( wp_get_session_token() );
+		if ( empty( $session['login'] ) || empty( $session['expiration'] ) ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter.
+		$normal = (int) apply_filters( 'auth_cookie_expiration', 2 * DAY_IN_SECONDS, $user_id, false );
+		return (int) $session['expiration'] - (int) $session['login'] > $normal;
+	}
+
+	/** Signs in as a user and makes the new session readable during this same request. */
+	private function sign_in_as( int $user_id, bool $remember ): void {
+		$capture = static function ( $cookie ): void {
+			$_COOKIE[ LOGGED_IN_COOKIE ] = $cookie;
+		};
+
+		add_action( 'set_logged_in_cookie', $capture );
+		wp_clear_auth_cookie();
+		wp_set_auth_cookie( $user_id, $remember, $this->should_use_secure_cookie() );
+		remove_action( 'set_logged_in_cookie', $capture );
+		wp_set_current_user( $user_id );
 	}
 
 	private function write_origin_cookie( array $data ): void {
@@ -824,7 +863,7 @@ class SwitchUser_Core {
 		$_COOKIE[ self::COOKIE_NAME ] = $value;
 	}
 
-	private function clear_origin_cookie(): void {
+	public function clear_origin_cookie(): void {
 		setcookie(
 			self::COOKIE_NAME,
 			'',
@@ -1000,12 +1039,12 @@ class SwitchUser_Core {
 			return true;
 		}
 
-		// Last resort: compare levels read from the role definition (not user meta,
-		// which can be stale or missing).
-		$actor_level  = $this->get_user_role_level( $actor );
-		$target_level = $this->get_user_role_level( $target );
+		// Anyone else needs everything the target can do, and something more. User levels
+		// can't be used for this: custom roles usually have none.
+		$actor_caps  = $this->get_user_capabilities( $actor );
+		$target_caps = $this->get_user_capabilities( $target );
 
-		return $actor_level > $target_level;
+		return ! array_diff( $target_caps, $actor_caps ) && (bool) array_diff( $actor_caps, $target_caps );
 	}
 
 	/**
@@ -1055,9 +1094,9 @@ class SwitchUser_Core {
 		return $found;
 	}
 
-	private function get_user_role_level( WP_User $user ): int {
-		$wp_roles  = wp_roles();
-		$max_level = $this->get_user_role_level_on_current_site( $user, $wp_roles );
+	/** What a user can do, on this site and on Multisite on every site they belong to. */
+	private function get_user_capabilities( WP_User $user ): array {
+		$caps = $this->get_user_capabilities_on_current_site( $user );
 
 		if ( is_multisite() ) {
 			foreach ( get_blogs_of_user( $user->ID ) as $site ) {
@@ -1066,30 +1105,18 @@ class SwitchUser_Core {
 					continue;
 				}
 				switch_to_blog( $site_id );
-				$site_user = new WP_User( $user->ID );
-				$max_level = max( $max_level, $this->get_user_role_level_on_current_site( $site_user, wp_roles() ) );
+				$caps = array_merge( $caps, $this->get_user_capabilities_on_current_site( new WP_User( $user->ID ) ) );
 				restore_current_blog();
 			}
 		}
 
-		return $max_level;
+		return array_values( array_unique( $caps ) );
 	}
 
-	private function get_user_role_level_on_current_site( WP_User $user, WP_Roles $wp_roles ): int {
-		$max_level = 0;
-		foreach ( (array) $user->roles as $role_slug ) {
-			$role = $wp_roles->get_role( $role_slug );
-			if ( ! $role ) {
-				continue;
-			}
-			for ( $i = 10; $i >= 0; $i-- ) {
-				if ( ! empty( $role->capabilities[ 'level_' . $i ] ) ) {
-					$max_level = max( $max_level, $i );
-					break;
-				}
-			}
-		}
-		return $max_level;
+	/** Without role names and the old level_0 to level_10 entries, which grant nothing by themselves. */
+	private function get_user_capabilities_on_current_site( WP_User $user ): array {
+		$caps = array_diff( array_keys( array_filter( (array) $user->allcaps ) ), array_keys( wp_roles()->get_names() ) );
+		return array_values( preg_grep( '/^level_\d+$/', $caps, PREG_GREP_INVERT ) );
 	}
 
 	private function log_switch_event( string $action, int $actor_id, int $target_id, int $origin_id ): void {

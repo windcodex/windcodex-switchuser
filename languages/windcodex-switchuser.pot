@@ -774,3 +774,6 @@ msgstr ""
 #: windcodex-switchuser.php:53
 msgid "<strong>WindCodex SwitchUser</strong> cannot be activated while <strong>SwitchUser Pro</strong> is active."
 msgstr ""
+
+msgid "Administrator accounts are always refused, as are accounts with equal or higher privileges than your own."
+msgstr ""

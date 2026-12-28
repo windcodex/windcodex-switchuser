@@ -90,9 +90,7 @@ $switchuser_switcher_roles = '' !== trim( $switchuser_switcher_csv )
 				$switchuser_bar_hours = (int) ( $settings['session_ttl_hours'] ?? 48 );
 				/* translators: %s: session length in hours */
 				$switchuser_bar_text .= ' ' . sprintf( esc_html( _n( 'Sessions last %s hour.', 'Sessions last %s hours.', $switchuser_bar_hours, 'windcodex-switchuser' ) ), '<b>' . esc_html( (string) $switchuser_bar_hours ) . '</b>' );
-				$switchuser_bar_text .= ' ' . ( 'yes' === ( $settings['block_admin_targets'] ?? 'no' )
-					? esc_html__( 'Switching into administrators is blocked.', 'windcodex-switchuser' )
-					: esc_html__( 'Switching into administrators is allowed.', 'windcodex-switchuser' ) );
+				$switchuser_bar_text .= ' ' . esc_html__( 'Switching into administrators is blocked.', 'windcodex-switchuser' );
 			}
 			?>
 			<div class="sg-info-bar">
@@ -129,7 +127,7 @@ $switchuser_switcher_roles = '' !== trim( $switchuser_switcher_csv )
 				<div class="sg-form-row">
 					<div class="sg-row-label">
 						<div class="sg-row-title"><?php esc_html_e( 'Block Switching Into Administrators', 'windcodex-switchuser' ); ?></div>
-						<div class="sg-row-hint"><?php esc_html_e( 'Hard block: no switch session can impersonate an administrator account. Equal-or-higher privilege targets are also denied automatically.', 'windcodex-switchuser' ); ?></div>
+						<div class="sg-row-hint"><?php esc_html_e( 'Administrator accounts are always refused, as are accounts with equal or higher privileges than your own.', 'windcodex-switchuser' ); ?></div>
 					</div>
 					<div class="sg-row-body">
 						<label class="sg-toggle-wrap">

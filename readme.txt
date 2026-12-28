@@ -1,14 +1,14 @@
 === WindCodex SwitchUser – User Switching and Login as Customer for WooCommerce ===
 Contributors: windcodex
-Tags: user switching, login as user, login as customer, switch user, woocommerce
+Tags: user switching, login as user, login as customer, switch user, impersonate
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Switch to any user or log in as a customer in one click, no passwords. See what they see, then switch back. WooCommerce-ready, audit log.
+Switch user or login as customer in one click. Impersonate users without passwords, then switch back. Free and WooCommerce ready.
 
 == Description ==
 
@@ -113,6 +113,7 @@ SwitchUser Pro adds advanced controls for agencies, enterprise teams, and high-s
 * **[GeoBlock](https://wordpress.org/plugins/windcodex-geoblock/)** – Restrict WooCommerce products by country: hide them, block purchase or sell only to chosen countries.
 * **[ScraperBlock](https://wordpress.org/plugins/windcodex-scraperblock/)** – Block AI scrapers, price bots and content theft from your WordPress and WooCommerce site.
 * **[ReturnDesk](https://wordpress.org/plugins/windcodex-returndesk/)** – Self-service returns, refund requests and RMA management for WooCommerce.
+* **[PromiseDate](https://wordpress.org/plugins/windcodex-promisedate/)** – Show estimated delivery dates in WooCommerce and track every order's ship-by deadline.
 
 Explore everything at [windcodex.com](https://windcodex.com/).
 
@@ -160,7 +161,7 @@ By default, any user with the `edit_users` capability (typically Administrators)
 
 = Can I accidentally switch into an administrator account? =
 
-No. SwitchUser automatically blocks switching into any account with equal or higher privilege than the switcher. The "Block switching into administrators" setting adds an explicit extra layer on top of this rule.
+No. SwitchUser automatically blocks switching into any account with equal or higher privilege than the switcher. This applies whether the "Block switching into administrators" setting is on or off.
 
 = How do I switch back to my original account? =
 
@@ -207,6 +208,12 @@ In the free version, you can restrict who can perform switches by role. Per-user
 
 == Changelog ==
 
+= 1.0.5 =
+* Security: Log Out, Switch Off and password changes now end Switch Back.
+* Security: custom roles are compared by their capabilities, and "Remember Me" is respected.
+* New: a Switch Back button on front-end pages without the admin bar.
+* Fixed: the settings screen no longer says switching into administrators is allowed, and deleting the plugin removes its options.
+
 = 1.0.4 =
 * New: Spanish, French, German, Italian, Dutch and Brazilian Portuguese translations.
 * New: a first-order offer box (20% off with code WELCOME20) at the top of the PRO tab.
@@ -238,6 +245,9 @@ In the free version, you can restrict who can perform switches by role. Per-user
 * Multisite compatible. Translation-ready.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Important security fixes for Switch Back. Please update.
 
 = 1.0.4 =
 Now works on PHP 7.4 and WordPress 6.0 or newer, and adds a first-order offer on the PRO tab. Adds six translations. No database changes – safe to update.

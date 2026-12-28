@@ -778,3 +778,6 @@ msgstr "Quizá más tarde"
 #: windcodex-switchuser.php:53
 msgid "<strong>WindCodex SwitchUser</strong> cannot be activated while <strong>SwitchUser Pro</strong> is active."
 msgstr "<strong>WindCodex SwitchUser</strong> no se puede activar mientras <strong>SwitchUser Pro</strong> esté activo."
+
+msgid "Administrator accounts are always refused, as are accounts with equal or higher privileges than your own."
+msgstr "Las cuentas de administrador se rechazan siempre, al igual que las cuentas con privilegios iguales o superiores a los tuyos."

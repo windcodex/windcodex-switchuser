@@ -32,3 +32,11 @@ if ( isset( $wpdb ) ) {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $switchuser_pattern ) );
 	}
 }
+
+// SwitchUser Pro uses the same settings, so they stay while it is installed.
+if ( ! file_exists( WP_PLUGIN_DIR . '/windcodex-switchuser-pro/windcodex-switchuser-pro.php' ) ) {
+	foreach ( array( 'switchuser_settings', 'switchuser_version', 'switchuser_activated_time', 'switchuser_review_dismissed' ) as $switchuser_option ) {
+		delete_option( $switchuser_option );
+	}
+	delete_transient( 'switchuser_review_remind_later' );
+}
